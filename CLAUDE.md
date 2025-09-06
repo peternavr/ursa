@@ -2,18 +2,29 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## IMPORTANT: Task Tracking
+**ALWAYS check TASKS.md first** when working on this project. It contains:
+- Current development status
+- Priority tasks
+- Completed features
+- Blocked items
+- Implementation notes
+
+Update TASKS.md regularly as you complete tasks or encounter blockers.
+
 ## Project Overview
 Ursa is an interactive reading companion app for children that uses NFC chips to map physical books to digital experiences. The app provides voice-guided reading sessions with comprehension questions and parent insights.
 
 ## Tech Stack
 
-### Mobile App - React Native
-- Cross-platform iOS/Android development
+### Mobile App - React Native with TypeScript
+- Cross-platform iOS/Android development with TypeScript
 - React Native NFC Manager for tag reading
 - React Native Voice for speech recognition
-- React Native TTS for text-to-speech
-- React Navigation for screen management
+- Google Gemini Vertex 2.5 Native Audio for TTS (future integration)
+- React Navigation for screen management with typed navigation
 - AsyncStorage for local data persistence
+- TypeScript for type safety and better developer experience
 
 ### Backend - Go
 - net/http for REST API endpoints
@@ -71,7 +82,7 @@ Ursa is an interactive reading companion app for children that uses NFC chips to
 
 ## Development Commands
 
-### React Native App
+### React Native App with TypeScript
 ```bash
 # Install dependencies
 npm install
@@ -92,8 +103,17 @@ npm test
 # Lint code
 npm run lint
 
-# Type checking (if using TypeScript)
+# Type checking
 npm run typecheck
+
+# TypeScript compilation check
+npm run tsc
+
+# Run with type checking
+npm run start:ts
+
+# Generate TypeScript coverage report
+npm run test:coverage
 ```
 
 ### Go Backend
@@ -162,3 +182,43 @@ migrate create -ext sql -dir db/migrations -seq create_users_table
 - Voice data privacy
 - Session isolation between users
 - Child mode escape prevention
+
+## TypeScript Development Guidelines
+
+### Type Definition Standards
+- Define interfaces for all data structures
+- Use type aliases for complex types
+- Avoid using `any` type - use `unknown` if type is truly unknown
+- Export types from dedicated type files in `src/types/`
+- Use generic types where appropriate for reusability
+
+### Component Structure
+```typescript
+// Always use typed functional components
+interface ComponentProps {
+  title: string;
+  onPress: () => void;
+  children?: React.ReactNode;
+}
+
+const Component: React.FC<ComponentProps> = ({ title, onPress, children }) => {
+  // Implementation
+};
+```
+
+### Navigation Typing
+- Use typed navigation with React Navigation
+- Define RootStackParamList for all routes
+- Type navigation and route props properly
+
+### State Management
+- Type all Context values and actions
+- Use discriminated unions for action types
+- Type AsyncStorage keys and values
+
+### Best Practices
+- Enable strict mode in tsconfig.json
+- Use ESLint with TypeScript rules
+- Prefer const assertions for literal types
+- Use enums for fixed sets of values
+- Document complex types with JSDoc comments

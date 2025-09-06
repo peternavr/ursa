@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
 } from 'react-native';
-import { NavigationProps } from '@types/navigation';
+import { NavigationProps } from '@/types/navigation';
 
 type Props = NavigationProps<'ChildProfiles'>;
 
@@ -16,11 +16,11 @@ const ChildProfilesScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleCreateChild = () => {
-    navigation.navigate('CreateChildProfile');
+    navigation.navigate('CreateChildProfile', undefined);
   };
 
   const handleViewHistory = () => {
-    navigation.navigate('SessionHistory');
+    navigation.navigate('SessionHistory', {});
   };
 
   return (

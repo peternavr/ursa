@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
 } from 'react-native';
-import { NavigationProps } from '@types/navigation';
+import { NavigationProps } from '@/types/navigation';
 
 type Props = NavigationProps<'BookLibrary'>;
 
@@ -16,7 +16,7 @@ const BookLibraryScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleAddBook = () => {
-    navigation.navigate('AddBook');
+    navigation.navigate('AddBook', {});
   };
 
   return (

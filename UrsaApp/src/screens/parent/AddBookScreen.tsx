@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
 } from 'react-native';
-import { NavigationProps } from '@types/navigation';
+import { NavigationProps } from '@/types/navigation';
 
 type Props = NavigationProps<'AddBook'>;
 
